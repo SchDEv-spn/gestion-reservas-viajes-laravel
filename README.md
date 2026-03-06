@@ -1,59 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Gestión de Reservas de Viajes con Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada con **Laravel 12** para la gestión de **destinos turísticos** y **reservas de viaje**.  
+El sistema permite administrar destinos, registrar reservas, visualizar detalles, editar información y trabajar con relaciones entre tablas, además de incluir **factories** y **seeders** para poblar la base de datos con datos de prueba.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Descripción del proyecto
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Este proyecto fue creado como una aplicación CRUD orientada a la gestión de reservas de viajes.  
+Incluye dos entidades principales:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Destinos**
+- **Reservas**
 
-## Learning Laravel
+La relación entre ambas es:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Un **destino** puede tener muchas **reservas**
+- Una **reserva** pertenece a un **destino**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+El proyecto implementa estructura MVC de Laravel, migraciones, modelos relacionados, controladores, vistas Blade, factories y seeders.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Funcionalidades principales
 
-### Premium Partners
+- Crear, listar, editar y eliminar destinos
+- Crear, listar, editar y eliminar reservas
+- Relación entre destinos y reservas mediante llave foránea
+- Visualización de detalles individuales
+- Cálculo del total de la reserva según el precio del destino y la cantidad de personas
+- Uso de **factories** para generar datos ficticios
+- Uso de **seeders** para poblar la base de datos
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## Tecnologías utilizadas
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **PHP**
+- **Laravel 12**
+- **MySQL**
+- **Blade**
+- **Bootstrap**
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Estructura de la base de datos
 
-## Security Vulnerabilities
+### Tabla: `destinos`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Campos principales:
 
-## License
+- `id`
+- `nombre_destino`
+- `pais`
+- `precio_base`
+- `created_at`
+- `updated_at`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Tabla: `reservas`
+
+Campos principales:
+
+- `id`
+- `nombre_cliente`
+- `apellido_cliente`
+- `email`
+- `telefono`
+- `fecha_salida`
+- `fecha_regreso`
+- `cantidad_personas`
+- `metodo_pago`
+- `estado_reserva`
+- `destino_id`
+- `created_at`
+- `updated_at`
+
+---
+
+## Requisitos
+
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
+
+- PHP 8.2 o superior
+- Composer
+- MySQL
+- Laravel
+- Servidor local como XAMPP, Laragon o similar
+
+---
+
+## Instalación
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/TU-USUARIO/gestion-reservas-viajes-laravel.git
